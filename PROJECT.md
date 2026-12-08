@@ -28,7 +28,7 @@
 - 桌面内核（Go）：`GstarRecorder.Cross/`
 - 桌面 GUI 与打包：`GstarRecorder.GUI/`
 - iOS：`GstarRecorder.iOS/`
-- 官网：`gstar-website/`
+- 官网：`docs/` → https://gailv748.github.io/GstarRecorder/
 
 ## 构建
 

@@ -123,6 +123,18 @@
     <h2 class="sec-title">选择你的平台</h2>
     <p class="sec-sub">全部版本开源免费，点击即可直接下载（V1.0.0）。</p>
 
+    <!-- 国内网盘高速下载 -->
+    <div class="cn-panel">
+      <div class="cn-panel-head">
+        <span class="cn-flag">🇨🇳</span>
+        <div>
+          <div class="cn-panel-title">国内网盘高速下载</div>
+          <div class="cn-panel-sub">蓝奏云直链 · 无需加速器 · 全平台合集</div>
+        </div>
+      </div>
+      <button class="cn-panel-btn" onclick="openPanModal()">获取提取码并下载 →</button>
+    </div>
+
     <div style="text-align:center;margin-bottom:26px">
       <a class="dl-all" href="https://github.com/Gailv748/GstarRecorder/releases/download/V1.0.0/GstarRecorder_V1.0.0_all-platforms.zip" target="_blank" rel="noopener">
         📦 一键下载全平台合集（约 442 MB）
@@ -211,6 +223,82 @@
   <p>开源免费 · 仅供学习交流 · 请遵守各平台服务条款</p>
   <p class="foot-link"><a href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">GitHub</a> · <a href="#top">回到顶部</a></p>
 </footer>
+
+<!-- 国内网盘：提取码弹窗 -->
+<div class="modal" id="panModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="panTitle">
+    <button class="modal-close" onclick="closePanModal()" aria-label="关闭">×</button>
+    <div class="modal-icon">📦</div>
+    <h3 id="panTitle">国内网盘下载</h3>
+    <p class="modal-tip">链接已打开，提取码已自动复制，直接粘贴即可</p>
+    <div class="code-row">
+      <span class="code-label">提取码</span>
+      <span class="code-value" id="panCode">Gstar</span>
+      <button class="code-copy" onclick="copyCode()" id="copyBtn">复制</button>
+    </div>
+    <p class="code-hint" id="copyHint">若未自动复制，点击「复制」按钮即可</p>
+    <a class="modal-open" href="https://wwayr.lanzout.com/b00q1xxdad" target="_blank" rel="noopener" onclick="openPanAndCopy()" id="panLink">打开蓝奏云下载 ↗</a>
+    <p class="modal-url">https://wwayr.lanzout.com/b00q1xxdad</p>
+  </div>
+</div>
+
+<script>
+var PAN_CODE = 'Gstar';
+var PAN_URL  = 'https://wwayr.lanzout.com/b00q1xxdad';
+
+// 静默复制：优先 Clipboard API（需 HTTPS），失败回退到 execCommand（HTTP/普通环境）
+function silentCopy(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+    } else {
+      fallbackCopy(text);
+    }
+  } catch (e) { fallbackCopy(text); }
+}
+function fallbackCopy(text) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) {}
+}
+function flashCopied() {
+  var b = document.getElementById('copyBtn');
+  var h = document.getElementById('copyHint');
+  if (b) { b.textContent = '已复制 ✓'; b.classList.add('done'); }
+  if (h) { h.textContent = '提取码 Gstar 已复制到剪贴板，去网盘粘贴即可'; h.classList.add('done'); }
+}
+function copyCode() { silentCopy(PAN_CODE); flashCopied(); }
+function openPanModal() {
+  var m = document.getElementById('panModal');
+  if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
+  // 弹窗出现即静默复制提取码
+  silentCopy(PAN_CODE);
+  setTimeout(flashCopied, 120);
+}
+function closePanModal() {
+  var m = document.getElementById('panModal');
+  if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+}
+function openPanAndCopy() { silentCopy(PAN_CODE); flashCopied(); }
+// 点击遮罩关闭
+document.addEventListener('click', function(e){
+  var m = document.getElementById('panModal');
+  if (m && e.target === m) closePanModal();
+});
+// Esc 关闭
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closePanModal();
+});
+</script>
 
 </body>
 </html>

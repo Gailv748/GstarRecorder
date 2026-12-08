@@ -27,7 +27,7 @@
 
 ## 下载 / 安装
 
-- **官网**：<https://gailv748.github.io/gstar-website/>（随本仓库 `docs/` 发布）
+- **官网**：<https://gailv748.github.io/GstarRecorder/>（随本仓库 `docs/` 发布）
 - **安卓 APK**：见 `releases/` 或在本地用 `android/build_apk.sh` 构建
 - **桌面版**：Windows 单 exe / macOS DMG / Linux deb·rpm·run，用 `desktop/build_gui.py` 构建
 - **iOS 未签名 IPA**：`releases/GstarRecorder_iOS_V1.0.0_unsigned.ipa`

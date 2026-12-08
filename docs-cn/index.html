@@ -473,11 +473,21 @@ var IS_CN_SITE = location.hostname.indexOf('github.io') === -1;
 
 function initDownloadLinks() {
   var links = document.querySelectorAll('.dl-all, .dl-btn');
-  // 记录每个按钮的原始 GitHub 地址
   for (var i = 0; i < links.length; i++) {
-    if (!links[i].getAttribute('data-gh')) {
-      links[i].setAttribute('data-gh', links[i].getAttribute('href'));
+    var a = links[i];
+    // 记录每个按钮的原始 GitHub 地址
+    if (!a.getAttribute('data-gh')) {
+      a.setAttribute('data-gh', a.getAttribute('href'));
     }
+    // 统一拦截：国内站未勾选镜像时，任何下载按钮点击都改为弹窗，不直接跳夸克
+    a.addEventListener('click', function(e){
+      var cb = document.getElementById('useGhMirror');
+      var useMirror = cb && cb.checked;
+      if (IS_CN_SITE && !useMirror) {
+        e.preventDefault();
+        openPanModal();
+      }
+    });
   }
   var toggle = document.getElementById('mirrorToggle');
   if (toggle) toggle.style.display = IS_CN_SITE ? 'flex' : 'none';

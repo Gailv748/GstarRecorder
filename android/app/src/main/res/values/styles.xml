@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- 支付宝式浅色主题：白底、蓝主色、状态栏深色图标 -->
+    <!-- 基础浅色主题：白底、蓝主色、状态栏深色图标 -->
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/bg_gradient</item>
         <item name="android:statusBarColor">#FFF7FAFF</item>
@@ -14,5 +14,50 @@
         <item name="android:textColorSecondary">#FF86909C</item>
         <item name="android:textColorHint">#FFB7BEC8</item>
         <item name="android:windowAllowEnterTransitionOverlap">true</item>
+    </style>
+
+    <!-- 翡翠绿 -->
+    <style name="AppTheme.Green" parent="AppTheme">
+        <item name="android:statusBarColor">#FFF5FCF7</item>
+        <item name="android:navigationBarColor">#FFF5FCF7</item>
+        <item name="android:colorAccent">#FF00B42A</item>
+        <item name="android:colorControlActivated">#FF00B42A</item>
+        <item name="android:colorControlHighlight">#3300B42A</item>
+    </style>
+
+    <!-- 紫罗兰 -->
+    <style name="AppTheme.Purple" parent="AppTheme">
+        <item name="android:statusBarColor">#FFF9F5FF</item>
+        <item name="android:navigationBarColor">#FFF9F5FF</item>
+        <item name="android:colorAccent">#FF722ED1</item>
+        <item name="android:colorControlActivated">#FF722ED1</item>
+        <item name="android:colorControlHighlight">#33722ED1</item>
+    </style>
+
+    <!-- 珊瑚红 -->
+    <style name="AppTheme.Red" parent="AppTheme">
+        <item name="android:statusBarColor">#FFFFF7F5</item>
+        <item name="android:navigationBarColor">#FFFFF7F5</item>
+        <item name="android:colorAccent">#FFF53F3F</item>
+        <item name="android:colorControlActivated">#FFF53F3F</item>
+        <item name="android:colorControlHighlight">#33F53F3F</item>
+    </style>
+
+    <!-- 青碧 -->
+    <style name="AppTheme.Cyan" parent="AppTheme">
+        <item name="android:statusBarColor">#FFF5FCFC</item>
+        <item name="android:navigationBarColor">#FFF5FCFC</item>
+        <item name="android:colorAccent">#FF14C9C9</item>
+        <item name="android:colorControlActivated">#FF14C9C9</item>
+        <item name="android:colorControlHighlight">#3314C9C9</item>
+    </style>
+
+    <!-- 曜石蓝（深灰主色，仍为浅底） -->
+    <style name="AppTheme.Dark" parent="AppTheme">
+        <item name="android:statusBarColor">#FFF7F8FA</item>
+        <item name="android:navigationBarColor">#FFF7F8FA</item>
+        <item name="android:colorAccent">#FF1D2129</item>
+        <item name="android:colorControlActivated">#FF1D2129</item>
+        <item name="android:colorControlHighlight">#331D2129</item>
     </style>
 </resources>

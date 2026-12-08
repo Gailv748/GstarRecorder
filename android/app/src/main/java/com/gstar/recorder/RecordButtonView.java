@@ -27,9 +27,7 @@ import android.view.animation.LinearInterpolator;
 public class RecordButtonView extends View {
 
     private static final long FRAME_MS = 33;   // ≈30fps
-    private static final int[] SWEEP = {
-            0xFF1677FF, 0xFF69B7FF, 0xFF36CFC9, 0xFFB3D8FF, 0xFF1677FF
-    };
+    private final int[] SWEEP = ThemeManager.sweep();   // 随主题变化，recreate 时重建
 
     private boolean recording = false;
     private float phase = 0f;
@@ -90,7 +88,8 @@ public class RecordButtonView extends View {
     private void rebuildShaders() {
         if (r <= 0) return;
         glow.setShader(new RadialGradient(cx, cy, r,
-                recording ? 0x55FF6B6B : 0x551677FF, 0x00000000, Shader.TileMode.CLAMP));
+                recording ? 0x55FF6B6B : ((0x55FFFFFF & ThemeManager.primary()) | 0x55000000),
+                0x00000000, Shader.TileMode.CLAMP));
         ring.setShader(new SweepGradient(cx, cy, SWEEP, null));
         ring.setStrokeWidth(r * 0.045f);
         rim.setColor(0xCCFFFFFF);
@@ -98,8 +97,8 @@ public class RecordButtonView extends View {
         coreGlass.setShader(new LinearGradient(cx - r, cy - r, cx + r, cy + r,
                 0x33FFFFFF, 0x0DFFFFFF, Shader.TileMode.CLAMP));
         coreMain.setShader(new LinearGradient(cx - r, cy - r, cx + r, cy + r,
-                recording ? 0xFFFF8A8A : 0xFF3D9BFF,
-                recording ? 0xFFE14D4D : 0xFF0958D9,
+                recording ? 0xFFFF8A8A : ThemeManager.coreLight(),
+                recording ? 0xFFE14D4D : ThemeManager.primaryDark(),
                 Shader.TileMode.CLAMP));
         sheen.setShader(new LinearGradient(cx, cy - r * 0.66f, cx, cy + r * 0.1f,
                 0x66FFFFFF, 0x00FFFFFF, Shader.TileMode.CLAMP));

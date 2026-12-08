@@ -59,6 +59,9 @@ public class MultiRecordActivity extends Activity {
     };
 
     @Override protected void onCreate(Bundle b) {
+        ThemeManager.init(this);
+        setTheme(new int[]{R.style.AppTheme, R.style.AppTheme_Green, R.style.AppTheme_Purple,
+                R.style.AppTheme_Red, R.style.AppTheme_Cyan, R.style.AppTheme_Dark}[ThemeManager.index()]);
         super.onCreate(b);
         int pad = dp(16);
         ScrollView scroll = new ScrollView(this);
@@ -117,7 +120,7 @@ public class MultiRecordActivity extends Activity {
         root.addView(btns);
 
         tvProxy = new TextView(this);
-        tvProxy.setTextSize(12); tvProxy.setTextColor(0xFF1677FF);
+        tvProxy.setTextSize(12); tvProxy.setTextColor(ThemeManager.primary());
         tvProxy.setPadding(0, 0, 0, dp(10));
         root.addView(tvProxy);
 

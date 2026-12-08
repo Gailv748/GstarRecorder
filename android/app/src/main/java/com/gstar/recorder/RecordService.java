@@ -903,7 +903,8 @@ public class RecordService extends Service {
                 .setOngoing(true)
                 .setOnlyAlertOnce(true)
                 .addAction(R.drawable.ic_stat_stop, "停止录制", spi);
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) b.setColor(0xFF1677FF);
+        ThemeManager.init(this);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) b.setColor(ThemeManager.primary());
         return b.build();
     }
 

@@ -41,9 +41,13 @@ public class MainActivity extends Activity {
     private static final int REQ_LOGIN = 2001;
     private static final int REQ_TREE = 2002;
 
-    private static final int BLUE = 0xFF1677FF;
+    private int BLUE = 0xFF1677FF;          // 随主题变化，onCreate 初始化
     private static final int TEXT_MAIN = 0xFF1A1A1A;
     private static final int TEXT_SUB = 0xFF86909C;
+    private static final int[] THEME_STYLES = {
+            R.style.AppTheme, R.style.AppTheme_Green, R.style.AppTheme_Purple,
+            R.style.AppTheme_Red, R.style.AppTheme_Cyan, R.style.AppTheme_Dark
+    };
 
     private EditText etRoom, etCookie, etDirectUrl;
     private TextView tvResolve, tvStatus, tvRoomInfo, tvAdvanced, tvBtnHint, tvFileCount, tvEmpty;
@@ -81,8 +85,15 @@ public class MainActivity extends Activity {
     private int lastStatusColor = 0;
 
     @Override protected void onCreate(Bundle savedInstanceState) {
+        ThemeManager.init(this);
+        BLUE = ThemeManager.primary();
+        setTheme(THEME_STYLES[ThemeManager.index()]);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            getWindow().setStatusBarColor(ThemeManager.statusBar());
+            getWindow().setNavigationBarColor(ThemeManager.statusBar());
+        }
         bindViews();
 
         selectedQn = Prefs.getQn(this);
@@ -240,7 +251,7 @@ public class MainActivity extends Activity {
             Button btn = new Button(this);
             btn.setText("多直播间同时录制 · 外部播放器播放");
             btn.setTextColor(0xFFFFFFFF);
-            btn.setBackgroundColor(0xFF1677FF);
+            btn.setBackgroundColor(ThemeManager.primary());
             btn.setAllCaps(false);
             btn.setOnClickListener(new View.OnClickListener() {
                 @Override public void onClick(View v) {
@@ -255,8 +266,39 @@ public class MainActivity extends Activity {
                 ViewGroup g = (ViewGroup) p;
                 int idx = g.indexOfChild(tvResolve);
                 g.addView(btn, idx >= 0 ? idx + 1 : g.getChildCount(), lp);
+
+                // 「界面主题」入口：多套配色随时切换
+                Button tbtn = new Button(this);
+                tbtn.setText("界面主题 · 当前：" + ThemeManager.name());
+                tbtn.setTextColor(0xFFFFFFFF);
+                tbtn.setBackgroundColor(ThemeManager.primary());
+                tbtn.setAllCaps(false);
+                tbtn.setOnClickListener(new View.OnClickListener() {
+                    @Override public void onClick(View v) { showThemePicker(); }
+                });
+                g.addView(tbtn, idx >= 0 ? idx + 2 : g.getChildCount(), lp);
             }
         } catch (Exception ignored) {}
+    }
+
+    /** 主题选择器：单选切换，选中后重建界面让所有自绘 View 用新配色。 */
+    private void showThemePicker() {
+        final int cur = ThemeManager.index();
+        new AlertDialog.Builder(this)
+                .setTitle("选择界面主题")
+                .setSingleChoiceItems(ThemeManager.NAMES, cur, new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int which) {
+                        if (which != cur) {
+                            ThemeManager.set(MainActivity.this, which);
+                            d.dismiss();
+                            recreate();
+                        } else {
+                            d.dismiss();
+                        }
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     /* ---------------- 自定义存放位置 / 输出设置 ---------------- */

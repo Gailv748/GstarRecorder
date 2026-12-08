@@ -33,6 +33,10 @@ public final class Prefs {
     public static int getQn(Context c) { return sp(c).getInt("qn", 10000); }
     public static void setQn(Context c, int v) { sp(c).edit().putInt("qn", v).apply(); }
 
+    /** 界面主题索引：0=支付宝蓝，其它见 ThemeManager.NAMES。 */
+    public static int getTheme(Context c) { return sp(c).getInt("theme", 0); }
+    public static void setTheme(Context c, int v) { sp(c).edit().putInt("theme", v).apply(); }
+
     public static String getCodec(Context c) { return sp(c).getString("codec", "0"); }
     public static void setCodec(Context c, String v) { sp(c).edit().putString("codec", v).apply(); }
 

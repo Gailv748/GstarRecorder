@@ -25,12 +25,7 @@ import android.view.animation.LinearInterpolator;
  */
 public class GlassBackgroundView extends View {
 
-    private static final int[] COLORS = {
-            0x661677FF,   // 支付宝蓝
-            0x4D36CFC9,   // 青
-            0x4D8E7BFF,   // 紫
-            0x40FF9BCB    // 粉
-    };
+    private final int[] COLORS = ThemeManager.blobs();   // 随主题变化，recreate 时重建
     private final Paint[] blobs = new Paint[COLORS.length];
     private final Paint sheen = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dots = new Paint(Paint.ANTI_ALIAS_FLAG);

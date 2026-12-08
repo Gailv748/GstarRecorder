@@ -148,7 +148,7 @@ a{color:var(--blue);text-decoration:none}
   box-shadow:0 8px 20px rgba(22,119,255,.3);transition:.2s;white-space:nowrap}
 .cn-panel-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,119,255,.42)}
 
-/* 提取码弹窗 */
+/* 网盘跳转弹窗 */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
   padding:20px;background:rgba(15,20,25,.55);backdrop-filter:blur(6px)}
 .modal.show{display:flex;animation:fadeIn .2s ease}
@@ -167,20 +167,15 @@ a{color:var(--blue);text-decoration:none}
 .code-row{display:flex;align-items:center;justify-content:center;gap:12px;
   background:rgba(22,119,255,.06);border:1.5px dashed rgba(22,119,255,.35);
   border-radius:14px;padding:16px}
-.code-label{color:var(--sub);font-size:13px}
-.code-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:26px;font-weight:800;letter-spacing:3px;color:var(--blue);user-select:all}
-.code-copy{cursor:pointer;border:none;font-size:12px;font-weight:700;color:#fff;
-  padding:6px 14px;border-radius:8px;background:var(--blue);transition:.2s}
-.code-copy:hover{background:var(--blue-deep)}
-.code-copy.done{background:#00b42a}
-.code-hint{font-size:12px;color:var(--sub);margin-top:10px;min-height:18px}
-.code-hint.done{color:#00b42a}
 .modal-open{display:block;margin-top:20px;padding:14px;border-radius:12px;color:#fff;
   font-weight:800;font-size:15px;text-decoration:none;
   background:linear-gradient(135deg,var(--blue),var(--blue-deep));
   box-shadow:0 8px 20px rgba(22,119,255,.32);transition:.2s}
 .modal-open:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,119,255,.42)}
+.modal-alt{display:block;margin-top:12px;padding:11px;border-radius:11px;font-size:13px;
+  font-weight:700;text-decoration:none;color:var(--blue);
+  background:rgba(22,119,255,.07);border:1px solid rgba(22,119,255,.28);transition:.2s}
+.modal-alt:hover{background:rgba(22,119,255,.13);border-color:var(--blue)}
 .modal-url{font-size:11px;color:var(--sub);margin-top:12px;word-break:break-all}
 
 /* 响应式 */

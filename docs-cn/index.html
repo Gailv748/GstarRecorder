@@ -430,18 +430,18 @@ a{color:var(--blue);text-decoration:none}
     <p class="modal-tip">链接已打开，提取码已自动复制，直接粘贴即可</p>
     <div class="code-row">
       <span class="code-label">提取码</span>
-      <span class="code-value" id="panCode">Gstar</span>
+      <span class="code-value" id="panCode">1234</span>
       <button class="code-copy" onclick="copyCode()" id="copyBtn">复制</button>
     </div>
     <p class="code-hint" id="copyHint">若未自动复制，点击「复制」按钮即可</p>
-    <a class="modal-open" href="https://wwayr.lanzout.com/b00q1xxdad" target="_blank" rel="noopener" onclick="openPanAndCopy()" id="panLink">打开蓝奏云下载 ↗</a>
-    <p class="modal-url">https://wwayr.lanzout.com/b00q1xxdad</p>
+    <a class="modal-open" href="https://gstarsignal.lanzout.com/b00q1xxdad" target="_blank" rel="noopener" onclick="openPanAndCopy()" id="panLink">打开蓝奏云下载 ↗</a>
+    <p class="modal-url">https://gstarsignal.lanzout.com/b00q1xxdad</p>
   </div>
 </div>
 
 <script>
-var PAN_CODE = 'Gstar';
-var PAN_URL  = 'https://wwayr.lanzout.com/b00q1xxdad';
+var PAN_CODE = '1234';
+var PAN_URL  = 'https://gstarsignal.lanzout.com/b00q1xxdad';
 
 // 静默复制：优先 Clipboard API（需 HTTPS），失败回退到 execCommand（HTTP/普通环境）
 function silentCopy(text) {
@@ -471,7 +471,7 @@ function flashCopied() {
   var b = document.getElementById('copyBtn');
   var h = document.getElementById('copyHint');
   if (b) { b.textContent = '已复制 ✓'; b.classList.add('done'); }
-  if (h) { h.textContent = '提取码 Gstar 已复制到剪贴板，去网盘粘贴即可'; h.classList.add('done'); }
+  if (h) { h.textContent = '提取码 1234 已复制到剪贴板，去网盘粘贴即可'; h.classList.add('done'); }
 }
 function copyCode() { silentCopy(PAN_CODE); flashCopied(); }
 function openPanModal() {

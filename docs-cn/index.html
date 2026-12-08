@@ -156,7 +156,7 @@ a{color:var(--blue);text-decoration:none}
   box-shadow:0 8px 20px rgba(22,119,255,.3);transition:.2s;white-space:nowrap}
 .cn-panel-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,119,255,.42)}
 
-/* 提取码弹窗 */
+/* 网盘跳转弹窗 */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
   padding:20px;background:rgba(15,20,25,.55);backdrop-filter:blur(6px)}
 .modal.show{display:flex;animation:fadeIn .2s ease}
@@ -175,20 +175,15 @@ a{color:var(--blue);text-decoration:none}
 .code-row{display:flex;align-items:center;justify-content:center;gap:12px;
   background:rgba(22,119,255,.06);border:1.5px dashed rgba(22,119,255,.35);
   border-radius:14px;padding:16px}
-.code-label{color:var(--sub);font-size:13px}
-.code-value{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  font-size:26px;font-weight:800;letter-spacing:3px;color:var(--blue);user-select:all}
-.code-copy{cursor:pointer;border:none;font-size:12px;font-weight:700;color:#fff;
-  padding:6px 14px;border-radius:8px;background:var(--blue);transition:.2s}
-.code-copy:hover{background:var(--blue-deep)}
-.code-copy.done{background:#00b42a}
-.code-hint{font-size:12px;color:var(--sub);margin-top:10px;min-height:18px}
-.code-hint.done{color:#00b42a}
 .modal-open{display:block;margin-top:20px;padding:14px;border-radius:12px;color:#fff;
   font-weight:800;font-size:15px;text-decoration:none;
   background:linear-gradient(135deg,var(--blue),var(--blue-deep));
   box-shadow:0 8px 20px rgba(22,119,255,.32);transition:.2s}
 .modal-open:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,119,255,.42)}
+.modal-alt{display:block;margin-top:12px;padding:11px;border-radius:11px;font-size:13px;
+  font-weight:700;text-decoration:none;color:var(--blue);
+  background:rgba(22,119,255,.07);border:1px solid rgba(22,119,255,.28);transition:.2s}
+.modal-alt:hover{background:rgba(22,119,255,.13);border-color:var(--blue)}
 .modal-url{font-size:11px;color:var(--sub);margin-top:12px;word-break:break-all}
 
 /* 响应式 */
@@ -329,7 +324,7 @@ a{color:var(--blue);text-decoration:none}
           <div class="cn-panel-sub">夸克网盘 · 无需加速器 · 全平台合集</div>
         </div>
       </div>
-      <button class="cn-panel-btn" onclick="openPanModal()">获取提取码并下载 →</button>
+      <button class="cn-panel-btn" onclick="openPanModal()">前往夸克网盘下载 →</button>
     </div>
 
     <div style="text-align:center;margin-bottom:26px">
@@ -421,71 +416,28 @@ a{color:var(--blue);text-decoration:none}
   <p class="foot-link"><a href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">GitHub</a> · <a href="#top">回到顶部</a></p>
 </footer>
 
-<!-- 国内网盘：提取码弹窗 -->
+<!-- 国内网盘：跳转提示弹窗 -->
 <div class="modal" id="panModal" aria-hidden="true">
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="panTitle">
     <button class="modal-close" onclick="closePanModal()" aria-label="关闭">×</button>
-    <div class="modal-icon">📦</div>
+    <div class="modal-icon">☁️</div>
     <h3 id="panTitle">国内网盘下载</h3>
-    <p class="modal-tip">链接已打开，提取码已自动复制，直接粘贴即可</p>
-    <div class="code-row">
-      <span class="code-label">提取码</span>
-      <span class="code-value" id="panCode">1234</span>
-      <button class="code-copy" onclick="copyCode()" id="copyBtn">复制</button>
-    </div>
-    <p class="code-hint" id="copyHint">若未自动复制，点击「复制」按钮即可</p>
-    <a class="modal-open" href="https://pan.quark.cn/s/c379bb7e8ed7" target="_blank" rel="noopener" onclick="openPanAndCopy()" id="panLink">打开夸克网盘下载 ↗</a>
+    <p class="modal-tip">您即将跳转夸克网盘<br />如没有会员，建议使用 GitHub 下载</p>
+    <a class="modal-open" href="https://pan.quark.cn/s/c379bb7e8ed7" target="_blank" rel="noopener">前往夸克网盘下载 ↗</a>
+    <a class="modal-alt" href="https://github.com/Gailv748/GstarRecorder/releases/tag/V1.0.0" target="_blank" rel="noopener">没有会员？改用 GitHub 下载 →</a>
     <p class="modal-url">https://pan.quark.cn/s/c379bb7e8ed7</p>
   </div>
 </div>
 
 <script>
-var PAN_CODE = '1234';
-var PAN_URL  = 'https://pan.quark.cn/s/c379bb7e8ed7';
-
-// 静默复制：优先 Clipboard API（需 HTTPS），失败回退到 execCommand（HTTP/普通环境）
-function silentCopy(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
-    } else {
-      fallbackCopy(text);
-    }
-  } catch (e) { fallbackCopy(text); }
-}
-function fallbackCopy(text) {
-  try {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.top = '-9999px';
-    document.body.appendChild(ta);
-    ta.select();
-    ta.setSelectionRange(0, text.length);
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-  } catch (e) {}
-}
-function flashCopied() {
-  var b = document.getElementById('copyBtn');
-  var h = document.getElementById('copyHint');
-  if (b) { b.textContent = '已复制 ✓'; b.classList.add('done'); }
-  if (h) { h.textContent = '提取码 1234 已复制到剪贴板，去网盘粘贴即可'; h.classList.add('done'); }
-}
-function copyCode() { silentCopy(PAN_CODE); flashCopied(); }
 function openPanModal() {
   var m = document.getElementById('panModal');
   if (m) { m.classList.add('show'); m.setAttribute('aria-hidden', 'false'); }
-  // 弹窗出现即静默复制提取码
-  silentCopy(PAN_CODE);
-  setTimeout(flashCopied, 120);
 }
 function closePanModal() {
   var m = document.getElementById('panModal');
   if (m) { m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
 }
-function openPanAndCopy() { silentCopy(PAN_CODE); flashCopied(); }
 // 点击遮罩关闭
 document.addEventListener('click', function(e){
   var m = document.getElementById('panModal');

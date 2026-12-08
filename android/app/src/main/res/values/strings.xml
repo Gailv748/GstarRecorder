@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gstar录屏</string>
+    <string name="subtitle">B站 / 抖音 · 原画直录 · 自动转 MP4</string>
+    <string name="logo">Gstar 图标</string>
+    <string name="record">开始或停止录制</string>
+    <color name="launcher_bg">#FF1677FF</color>
+</resources>

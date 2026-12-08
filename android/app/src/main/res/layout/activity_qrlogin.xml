@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+    <com.gstar.recorder.GlassBackgroundView android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+        android:overScrollMode="never" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+            android:paddingLeft="18dp" android:paddingRight="18dp" android:paddingTop="24dp" android:paddingBottom="32dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/btnBack" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:paddingTop="6dp" android:paddingBottom="6dp" android:paddingRight="12dp"
+                    android:text="‹ 返回" android:textColor="#FF86909C" android:textSize="14sp" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="扫码登录"
+                    android:textColor="#FF1A1A1A" android:textSize="20sp" android:textStyle="bold" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:text="用 B站 App 扫一扫登录，解锁原画 / 蓝光画质" android:textColor="#FF86909C" android:textSize="12sp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp"
+                android:background="@drawable/card_bg" android:gravity="center_horizontal" android:orientation="vertical" android:padding="20dp">
+                <FrameLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:background="@drawable/qr_frame" android:padding="12dp">
+                    <ImageView android:id="@+id/ivQr" android:layout_width="240dp" android:layout_height="240dp"
+                        android:background="#FFFFFFFF" android:contentDescription="登录二维码" android:scaleType="fitCenter" />
+                </FrameLayout>
+                <TextView android:id="@+id/tvState" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp" android:gravity="center" android:text="正在获取二维码…"
+                    android:textColor="#FF1A1A1A" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:id="@+id/tvTip" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp" android:gravity="center" android:lineSpacingExtra="3dp"
+                    android:text="请稍候" android:textColor="#FF86909C" android:textSize="12sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:orientation="horizontal">
+                    <TextView android:id="@+id/btnRefresh" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:background="@drawable/btn_primary" android:gravity="center" android:padding="12dp"
+                        android:text="刷新二维码" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/btnManual" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                        android:layout_marginLeft="10dp" android:background="@drawable/chip_off" android:gravity="center" android:padding="12dp"
+                        android:text="手动填 Cookie" android:textColor="#FF86909C" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:background="@drawable/card_bg" android:orientation="vertical" android:padding="18dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="登录说明"
+                    android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+                    android:lineSpacingExtra="5dp" android:textColor="#FF86909C" android:textSize="12sp"
+                    android:text="· 打开手机 B站 App → 我的 → 扫一扫\n· 扫码后在手机上点「确认登录」，本页会自动完成\n· 二维码约 3 分钟有效，过期点「刷新二维码」\n· 扫码期间可以切到 B站 App，登录轮询会在后台继续\n\n登录凭证只保存在本机，且仅发送给 B站 官方接口。请使用你本人的账号并遵守平台用户协议。" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp"
+                android:gravity="center" android:text="Gstar录屏 · 不破解、不绕过任何平台限制"
+                android:textColor="#FFB7BEC8" android:textSize="11sp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

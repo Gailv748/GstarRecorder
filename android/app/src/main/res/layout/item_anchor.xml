@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp" android:background="@drawable/item_bg" android:gravity="center_vertical"
+    android:orientation="horizontal" android:padding="11dp">
+    <TextView android:id="@+id/tvAvatar" android:layout_width="38dp" android:layout_height="38dp"
+        android:background="@drawable/logo_bg" android:gravity="center" android:text="B"
+        android:textColor="#FFFFFFFF" android:textSize="16sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginLeft="11dp"
+        android:layout_marginRight="8dp" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvName" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:ellipsize="end" android:text="主播昵称" android:textColor="#FF1A1A1A" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="3dp" android:singleLine="true" android:ellipsize="end"
+            android:text="B站 · 房间 123 · 录过 1 次" android:textColor="#FF86909C" android:textSize="11sp" />
+    </LinearLayout>
+    <TextView android:id="@+id/btnRec" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:background="@drawable/btn_primary_small" android:paddingLeft="14dp" android:paddingRight="14dp"
+        android:paddingTop="8dp" android:paddingBottom="8dp" android:text="再录" android:textColor="#FFFFFFFF"
+        android:textSize="12sp" android:textStyle="bold" />
+    <TextView android:id="@+id/btnDel" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp" android:background="@drawable/chip_off" android:paddingLeft="10dp" android:paddingRight="10dp"
+        android:paddingTop="8dp" android:paddingBottom="8dp" android:text="✕" android:textColor="#FF86909C" android:textSize="12sp" />
+</LinearLayout>

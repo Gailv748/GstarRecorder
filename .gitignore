@@ -1,0 +1,34 @@
+# ============ 构建产物（不入库） ============
+build/
+.gradle/
+__pycache__/
+*.pyc
+*.class
+*.dex
+*.o
+*.a
+DerivedData/
+*.xcuserstate
+xcuserdata/
+project.xcworkspace/
+
+# ============ 签名材料（切勿提交） ============
+*.mobileprovision
+*.p12
+*.cer
+*.p8
+*.pem
+*.key
+iOSExport/
+*.jks
+!android/debug.keystore
+
+# ============ 系统 / 编辑器 ============
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+
+# ============ 说明 ============
+# releases/ 下的未签名 IPA 是明确要提供的产物，故不忽略 *.ipa。
+# 如需新增正式签名 IPA，请自行加入忽略规则，勿提交签名材料。

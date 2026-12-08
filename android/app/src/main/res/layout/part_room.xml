@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/card_bg" android:orientation="vertical" android:padding="18dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="直播平台与房间" android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+    <LinearLayout android:id="@+id/boxPlat" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:orientation="horizontal" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:background="@drawable/input_bg" android:gravity="center_vertical" android:orientation="horizontal">
+        <EditText android:id="@+id/etRoom" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@null" android:hint="房间号 / 直播间链接" android:inputType="text" android:maxLines="1"
+            android:paddingLeft="14dp" android:paddingRight="8dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+            android:textColor="#FF1A1A1A" android:textColorHint="#FFB7BEC8" android:textCursorDrawable="@drawable/cursor" android:textSize="14sp" />
+        <TextView android:id="@+id/tvResolve" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_margin="4dp" android:background="@drawable/btn_primary_small" android:paddingLeft="18dp" android:paddingRight="18dp"
+            android:paddingTop="9dp" android:paddingBottom="9dp" android:text="解析" android:textColor="#FFFFFFFF"
+            android:textSize="13sp" android:textStyle="bold" />
+    </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:id="@+id/tvRoomHint" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:text="支持纯数字房间号、短号或 live.bilibili.com 链接" android:textColor="#FF86909C" android:textSize="11sp" />
+    <LinearLayout android:id="@+id/boxDouyin" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:orientation="vertical" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="流地址直录 · 支持 HTTP-FLV / HLS m3u8（抖音、斗鱼必填）" android:textColor="#FF86909C" android:textSize="11sp" />
+        <EditText android:id="@+id/etDirectUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:background="@drawable/input_bg" android:hint="粘贴 https://... .flv 或 .m3u8 流地址"
+            android:inputType="textUri" android:maxLines="2" android:padding="12dp" android:textColor="#FF1A1A1A"
+            android:textColorHint="#FFB7BEC8" android:textCursorDrawable="@drawable/cursor" android:textSize="12sp" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:lineSpacingExtra="3dp" android:text="抖音 / 斗鱼有浏览器签名校验，粘贴流地址最稳定；B站 / 快手 / 虎牙会自动取最高画质，这里可留空。"
+            android:textColor="#FF86909C" android:textSize="11sp" />
+        <TextView android:id="@+id/tvDouyinHelp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="如何获取抖音流地址？" android:textColor="#FF1677FF" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

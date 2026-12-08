@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/card_bg" android:orientation="vertical" android:padding="18dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="录制文件" android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/tvFileCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="0 个文件" android:textColor="#FF86909C" android:textSize="11sp" />
+    </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="保存在所选文件夹 · 自动转 MP4 · 原始画质无损" android:textColor="#FF86909C" android:textSize="11sp" />
+    <LinearLayout android:id="@+id/boxFiles" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:orientation="vertical" />
+    <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="18dp" android:text="还没有录制文件，开始第一次录制吧"
+        android:textColor="#FFB7BEC8" android:textSize="12sp" />
+</LinearLayout>

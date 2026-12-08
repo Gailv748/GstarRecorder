@@ -1,0 +1,26 @@
+# Xcode
+build/
+*.xcodeproj/*.xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.xcuserstate
+project.xcworkspace/
+
+# 签名材料（切勿提交）
+*.mobileprovision
+*.p12
+*.cer
+*.p8
+*.pem
+*.key
+GstarRecorder/iOSExport/
+
+# 生成的 IPA
+*.ipa
+Payload/
+
+# macOS / 系统
+.DS_Store
+Thumbs.db
+*.log

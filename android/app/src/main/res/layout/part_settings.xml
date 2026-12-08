@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/card_bg" android:orientation="vertical" android:padding="18dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="录制设置" android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+    <LinearLayout android:id="@+id/boxBiliSettings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="14dp" android:text="画质 · 默认原画，实际档位以服务端下发为准" android:textColor="#FF86909C" android:textSize="11sp" />
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:scrollbars="none">
+            <LinearLayout android:id="@+id/boxQn" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" />
+        </HorizontalScrollView>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="15dp" android:text="视频编码 · H.265 更省空间，H.264 兼容性更好" android:textColor="#FF86909C" android:textSize="11sp" />
+        <LinearLayout android:id="@+id/boxCodec" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="9dp" android:orientation="horizontal" />
+        <TextView android:id="@+id/tvAdvanced" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="14dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+            android:text="› 高级设置 · 扫码登录 / Cookie（解锁原画）" android:textColor="#FF1677FF" android:textSize="12sp" />
+        <LinearLayout android:id="@+id/boxAdvanced" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" android:orientation="vertical" android:visibility="gone">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="登录状态" android:textColor="#FF86909C" android:textSize="11sp" />
+            <TextView android:id="@+id/tvLoginState" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:text="○ 未登录 · B站 通常只下发超清" android:textColor="#FF86909C" android:textSize="12sp" android:textStyle="bold" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:orientation="horizontal">
+                <TextView android:id="@+id/btnQrLogin" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:background="@drawable/btn_primary" android:gravity="center" android:padding="12dp"
+                    android:text="扫码登录（推荐）" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+                <TextView android:id="@+id/btnClearCookie" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp" android:background="@drawable/chip_off" android:gravity="center"
+                    android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+                    android:text="清除" android:textColor="#FF86909C" android:textSize="13sp" />
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp"
+                android:gravity="center" android:text="— 或手动粘贴 Cookie —" android:textColor="#FFB7BEC8" android:textSize="11sp" />
+            <EditText android:id="@+id/etCookie" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@drawable/input_bg" android:gravity="top" android:hint="粘贴 B站 网页 Cookie（至少含 SESSDATA）"
+                android:inputType="textMultiLine" android:lines="3" android:maxLines="4" android:padding="12dp"
+                android:textColor="#FF1A1A1A" android:textColorHint="#FFB7BEC8" android:textCursorDrawable="@drawable/cursor" android:textSize="12sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+                android:lineSpacingExtra="3dp" android:text="未登录时 B站 一般只下发超清；填入本人登录 Cookie 后才可能获取原画 / 蓝光 / 4K。Cookie 仅存于本机，且只发送给 B站 官方接口。"
+                android:textColor="#FF86909C" android:textSize="11sp" />
+            <TextView android:id="@+id/tvCookieHelp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:text="如何获取 Cookie？" android:textColor="#FF1677FF" android:textSize="12sp" android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="16dp" android:layout_marginBottom="14dp" android:background="#1A1677FF" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="存放位置与格式" android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/tvSavePath" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:text="当前位置：Movies / Gstar录屏（默认）" android:textColor="#FF1A1A1A" android:textSize="12sp" android:textStyle="bold" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+        <TextView android:id="@+id/btnChooseDir" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:background="@drawable/btn_primary_small" android:gravity="center" android:padding="11dp"
+            android:text="选择存放文件夹" android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold" />
+        <TextView android:id="@+id/btnResetDir" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp" android:background="@drawable/chip_off" android:gravity="center"
+            android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingTop="11dp" android:paddingBottom="11dp"
+            android:text="恢复默认" android:textColor="#FF86909C" android:textSize="12sp" android:visibility="gone" />
+    </LinearLayout>
+    <TextView android:id="@+id/btnMp4" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:background="@drawable/item_bg" android:padding="12dp"
+        android:text="● 自动生成 MP4 · 已开启" android:textColor="#FF1677FF" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:id="@+id/btnKeepSource" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:background="@drawable/item_bg" android:padding="12dp"
+        android:text="○ 保留原始 FLV / TS · 否" android:textColor="#FF86909C" android:textSize="13sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:lineSpacingExtra="3dp" android:text="录制结束后自动把原始码流无损封装成 MP4（不重编码、画质不变）。H.265 / fMP4 源无法转换时会保留原文件并给出提示。"
+        android:textColor="#FF86909C" android:textSize="11sp" />
+    <TextView android:id="@+id/tvDouyinSettingsNote" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:lineSpacingExtra="4dp" android:visibility="gone"
+        android:text="抖音模式：画质由所选流地址决定，粘贴最高码率的那条即可获得最高画质；FLV 与 m3u8 均为原始码流直存，零画质损失，录完自动转 MP4。"
+        android:textColor="#FF86909C" android:textSize="11sp" />
+</LinearLayout>

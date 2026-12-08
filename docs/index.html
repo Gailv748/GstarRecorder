@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gstar录屏 · 五平台直播高画质录制</title>
+<meta name="description" content="Gstar录屏 —— 支持 B站、抖音、快手、斗鱼、虎牙五平台直播录制，最高画质无损保存 MP4，多直播间同时录制，直播源一键投喂外部播放器。" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- 背景光斑 -->
+<div class="bg-orbs" aria-hidden="true">
+  <span class="orb orb1"></span>
+  <span class="orb orb2"></span>
+  <span class="orb orb3"></span>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="brand-dot"></span>
+    <span>Gstar录屏</span>
+  </a>
+  <nav class="links">
+    <a href="#features">功能</a>
+    <a href="#platforms">平台</a>
+    <a href="#download">下载</a>
+    <a href="#faq">常见问题</a>
+    <a class="nav-gh" href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="hero-badge">V2.2 · 全平台开源版</div>
+    <h1>把喜欢的直播<br /><span class="grad">原画质留下来</span></h1>
+    <p class="hero-sub">
+      五平台直播录制 · 无损转 MP4 · 多直播间同时录 · 直播源一键投喂任意播放器。<br />
+      安卓 / Windows / macOS / Linux / iOS 全覆盖。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#download">立即下载</a>
+      <a class="btn btn-ghost" href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">查看源码</a>
+    </div>
+    <div class="hero-meta">开源免费 · 无广告 · 无后台偷跑</div>
+
+    <!-- 应用预览（纯 CSS 绘制界面示意） -->
+    <div class="preview" aria-hidden="true">
+      <div class="preview-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="preview-title">Gstar录屏 · 录制中</span>
+      </div>
+      <div class="preview-body">
+        <div class="preview-chips">
+          <span class="chip active">B站</span><span class="chip">抖音</span>
+          <span class="chip">快手</span><span class="chip">斗鱼</span><span class="chip">虎牙</span>
+        </div>
+        <div class="preview-room">
+          <span class="live-dot"></span> 主播房间 · 原画 10000
+        </div>
+        <div class="preview-row"><span>录制时长</span><b>00:36:12</b></div>
+        <div class="preview-row"><span>已写入</span><b>1.24 GB</b></div>
+        <div class="preview-progress"><i></i></div>
+        <button class="preview-stop">■ 停止并生成 MP4</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能 -->
+  <section class="section" id="features">
+    <h2 class="sec-title">为「录直播」这件事做到极致</h2>
+    <p class="sec-sub">从取流到落盘，每一处都针对真实直播场景打磨。</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico">◈</div>
+        <h3>最高画质 · 无损封装</h3>
+        <p>直取主播推流原始码流，H.264 + AAC 无损转封装 MP4，不二次编码，画质零损失。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◉</div>
+        <h3>真实时长 · 不再缩水</h3>
+        <p>智能时间戳校准，断流重连不再"吃掉"时长，录 30 分钟就是 30 分钟。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▦</div>
+        <h3>多直播间同时录</h3>
+        <p>多个不同平台的直播间并发录制，每个独立状态、独立通知、独立保存，互不干扰。</p>
+      </div>
+      <div class="card">
+        <div class="ico">▶</div>
+        <h3>直播源投喂播放器</h3>
+        <p>自动解析最高画质直播源，一键交给 VLC / MX Player 等任意播放器直接播放。</p>
+      </div>
+      <div class="card">
+        <div class="ico">◎</div>
+        <h3>直播结束自动停</h3>
+        <p>检测主播下播自动停止并保存，不再空转等待，省心省流量。</p>
+      </div>
+      <div class="card">
+        <div class="ico">☾</div>
+        <h3>前台保活 · 防杀后台</h3>
+        <p>录制时常驻前台通知，系统不易误杀；扫码登录免填 Cookie，历史主播一键重录。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 平台 -->
+  <section class="section alt" id="platforms">
+    <h2 class="sec-title">一个 App，覆盖五大平台</h2>
+    <p class="sec-sub">自动取流与流地址直录双模式，灵活应对各平台签名校验。</p>
+    <div class="plats">
+      <div class="plat"><span class="p-ico bili">B</span><div><b>B站</b><small>自动取流 · 高画质</small></div></div>
+      <div class="plat"><span class="p-ico dy">抖</span><div><b>抖音</b><small>流地址直录</small></div></div>
+      <div class="plat"><span class="p-ico ks">快</span><div><b>快手</b><small>自动取流</small></div></div>
+      <div class="plat"><span class="p-ico dyu">斗</span><div><b>斗鱼</b><small>流地址直录</small></div></div>
+      <div class="plat"><span class="p-ico hy">虎</span><div><b>虎牙</b><small>自动取流</small></div></div>
+    </div>
+  </section>
+
+  <!-- 下载 -->
+  <section class="section" id="download">
+    <h2 class="sec-title">选择你的平台</h2>
+    <p class="sec-sub">全部版本开源免费，按需下载。</p>
+    <div class="download-grid">
+      <div class="dl-card">
+        <div class="dl-os">🤖 Android</div>
+        <p>通用版 / arm64 / x86 · 安卓 8.0+</p>
+        <div class="dl-links"><span class="tag">APK 三包</span><span class="tag">扫码登录</span></div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-os">🪟 Windows</div>
+        <p>单文件 exe · x64 / x86 · 支持 Win7</p>
+        <div class="dl-links"><span class="tag">单 exe</span><span class="tag">原生界面</span></div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-os">🍎 macOS</div>
+        <p>DMG · Intel / M 系列 / 通用版</p>
+        <div class="dl-links"><span class="tag">DMG</span><span class="tag">通用二进制</span></div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-os">🐧 Linux</div>
+        <p>deb / rpm / 自解压 .run</p>
+        <div class="dl-links"><span class="tag">多发行版</span><span class="tag">用户目录</span></div>
+      </div>
+      <div class="dl-card">
+        <div class="dl-os">📱 iOS</div>
+        <p>完整 Xcode 工程 · V1.0.0</p>
+        <div class="dl-links"><span class="tag">未签名 IPA 骨架</span><span class="tag">需自签</span></div>
+      </div>
+    </div>
+    <div class="notice">
+      请前往 <a href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">GitHub Releases</a> 获取最新安装包。
+      iOS 版受系统限制需在 Mac 上自行编译签名，且不保证后台长时间录制。
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section alt" id="faq">
+    <h2 class="sec-title">常见问题</h2>
+    <div class="faq">
+      <details open>
+        <summary>为什么有的平台需要粘贴流地址？</summary>
+        <p>抖音、斗鱼等平台有浏览器端签名校验（如 a_bogus），服务端无法稳定复现，因此采用"流地址直录"：在浏览器 F12 → Network 过滤 flv/m3u8 复制地址即可，画质仍是主播原始推流。</p>
+      </details>
+      <details>
+        <summary>录制的视频为什么时长和预期一致了？</summary>
+        <p>v2.1 起重构了转封装时间戳处理：不再把大间隔压成 40ms，并用真实录制时长校准时间轴，断流重连的空洞会按墙钟时长还原。</p>
+      </details>
+      <details>
+        <summary>iOS 版能直接安装吗？</summary>
+        <p>仓库提供的是"未签名 IPA 骨架 + 完整 Xcode 工程"。真机安装需在 Mac 上用 Xcode 编译并用你自己的 Apple 开发者账号签名（AltStore / Sideloadly 等）。iOS 系统限制第三方 App 长期后台拉流，故不保证后台录制。</p>
+      </details>
+      <details>
+        <summary>这是开源项目吗？</summary>
+        <p>是的，全部源码开放。欢迎提交 Issue 与 Pull Request。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="foot-brand"><span class="brand-dot"></span> Gstar录屏</div>
+  <p>开源免费 · 仅供学习交流 · 请遵守各平台服务条款</p>
+  <p class="foot-link"><a href="https://github.com/Gailv748/GstarRecorder/" target="_blank" rel="noopener">GitHub</a> · <a href="#top">回到顶部</a></p>
+</footer>
+
+</body>
+</html>

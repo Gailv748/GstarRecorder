@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:background="@drawable/card_bg" android:orientation="vertical" android:padding="18dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="录制过的主播" android:textColor="#FF1A1A1A" android:textSize="15sp" android:textStyle="bold" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:id="@+id/tvAnchorCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="0 位" android:textColor="#FF86909C" android:textSize="11sp" />
+    </LinearLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:text="点「再录」直接按上次配置开始 · 点条目回填" android:textColor="#FF86909C" android:textSize="11sp" />
+    <LinearLayout android:id="@+id/boxAnchors" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" android:orientation="vertical" />
+    <TextView android:id="@+id/tvAnchorEmpty" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:padding="18dp" android:text="还没有录制记录，完成一次录制后主播会自动出现在这里"
+        android:textColor="#FFB7BEC8" android:textSize="12sp" />
+</LinearLayout>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 横屏：电脑模式，左控制台 + 右监视器 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+    <com.gstar.recorder.GlassBackgroundView android:id="@+id/glassBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal" android:paddingLeft="14dp" android:paddingRight="14dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:paddingRight="10dp">
+            <include layout="@layout/part_header" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:text="控制台  CONSOLE" android:textColor="#FF1677FF"
+                android:textSize="11sp" android:letterSpacing="0.08" />
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:overScrollMode="never" android:scrollbars="none">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingBottom="12dp">
+                    <include layout="@layout/part_room" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                    <include layout="@layout/part_settings" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                    <include layout="@layout/part_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+                    <include layout="@layout/part_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+        <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#221677FF" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1.1"
+            android:orientation="vertical" android:paddingLeft="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp" android:text="监视器  MONITOR  桌面模式" android:textColor="#FF1677FF"
+                android:textSize="11sp" android:letterSpacing="0.08" />
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:overScrollMode="never" android:scrollbars="none">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingBottom="12dp">
+                    <include layout="@layout/part_status" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <include layout="@layout/part_anchors" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                    <include layout="@layout/part_files" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+                </LinearLayout>
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

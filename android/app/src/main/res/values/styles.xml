@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 支付宝式浅色主题：白底、蓝主色、状态栏深色图标 -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_gradient</item>
+        <item name="android:statusBarColor">#FFF7FAFF</item>
+        <item name="android:navigationBarColor">#FFF7FAFF</item>
+        <item name="android:colorAccent">#FF1677FF</item>
+        <item name="android:colorControlActivated">#FF1677FF</item>
+        <item name="android:colorControlHighlight">#331677FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">#FF1A1A1A</item>
+        <item name="android:textColorSecondary">#FF86909C</item>
+        <item name="android:textColorHint">#FFB7BEC8</item>
+        <item name="android:windowAllowEnterTransitionOverlap">true</item>
+    </style>
+</resources>

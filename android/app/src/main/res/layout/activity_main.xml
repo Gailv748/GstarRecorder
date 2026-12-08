@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 竖屏：手机式单栏 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+    <com.gstar.recorder.GlassBackgroundView android:id="@+id/glassBg" android:layout_width="match_parent" android:layout_height="match_parent" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:fillViewport="true" android:overScrollMode="never" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingLeft="16dp" android:paddingRight="16dp"
+            android:paddingTop="24dp" android:paddingBottom="32dp">
+            <include layout="@layout/part_header" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <include layout="@layout/part_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+            <include layout="@layout/part_room" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <include layout="@layout/part_settings" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <include layout="@layout/part_record" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" />
+            <include layout="@layout/part_anchors" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" />
+            <include layout="@layout/part_files" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" />
+            <include layout="@layout/part_footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" />
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

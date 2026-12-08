@@ -1,0 +1,299 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D40000000000000011 /* GstarRecorderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000010 /* GstarRecorderApp.swift */; };
+		A1B2C3D40000000000000013 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000012 /* ContentView.swift */; };
+		A1B2C3D40000000000000015 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000014 /* Models.swift */; };
+		A1B2C3D40000000000000017 /* HTTPClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000016 /* HTTPClient.swift */; };
+		A1B2C3D40000000000000019 /* LivePlatforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000018 /* LivePlatforms.swift */; };
+		A1B2C3D4000000000000001B /* Recorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001A /* Recorder.swift */; };
+		A1B2C3D4000000000000001D /* StreamDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001C /* StreamDownloader.swift */; };
+		A1B2C3D4000000000000001F /* FLVRemuxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4000000000000001E /* FLVRemuxer.swift */; };
+		A1B2C3D40000000000000021 /* TSRemuxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000020 /* TSRemuxer.swift */; };
+		A1B2C3D40000000000000023 /* MP4Muxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000022 /* MP4Muxer.swift */; };
+		A1B2C3D40000000000000025 /* FileManager+Ext.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D40000000000000024 /* FileManager+Ext.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4000000000000000F /* GstarRecorder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GstarRecorder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D40000000000000010 /* GstarRecorderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GstarRecorderApp.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000012 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000014 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000016 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000018 /* LivePlatforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LivePlatforms.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001A /* Recorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recorder.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001C /* StreamDownloader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamDownloader.swift; sourceTree = "<group>"; };
+		A1B2C3D4000000000000001E /* FLVRemuxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FLVRemuxer.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000020 /* TSRemuxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TSRemuxer.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000022 /* MP4Muxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MP4Muxer.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000024 /* FileManager+Ext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileManager+Ext.swift; sourceTree = "<group>"; };
+		A1B2C3D40000000000000026 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D40000000000000027 /* GstarRecorder.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GstarRecorder.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D40000000000000007 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D40000000000000002 = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D40000000000000004 /* GstarRecorder */,
+				A1B2C3D40000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D40000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4000000000000000F /* GstarRecorder.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1B2C3D40000000000000004 /* GstarRecorder */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D40000000000000010 /* GstarRecorderApp.swift */,
+				A1B2C3D40000000000000012 /* ContentView.swift */,
+				A1B2C3D40000000000000014 /* Models.swift */,
+				A1B2C3D40000000000000016 /* HTTPClient.swift */,
+				A1B2C3D40000000000000018 /* LivePlatforms.swift */,
+				A1B2C3D4000000000000001A /* Recorder.swift */,
+				A1B2C3D4000000000000001C /* StreamDownloader.swift */,
+				A1B2C3D4000000000000001E /* FLVRemuxer.swift */,
+				A1B2C3D40000000000000020 /* TSRemuxer.swift */,
+				A1B2C3D40000000000000022 /* MP4Muxer.swift */,
+				A1B2C3D40000000000000024 /* FileManager+Ext.swift */,
+				A1B2C3D40000000000000026 /* Info.plist */,
+				A1B2C3D40000000000000027 /* GstarRecorder.entitlements */,
+			);
+			path = GstarRecorder;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D40000000000000005 /* GstarRecorder */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4000000000000000A /* Build configuration list for PBXNativeTarget "GstarRecorder" */;
+			buildPhases = (
+				A1B2C3D40000000000000006 /* Sources */,
+				A1B2C3D40000000000000007 /* Frameworks */,
+				A1B2C3D40000000000000008 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GstarRecorder;
+			productName = GstarRecorder;
+			productReference = A1B2C3D4000000000000000F /* GstarRecorder.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D40000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A1B2C3D40000000000000005 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D40000000000000009 /* Build configuration list for PBXProject "GstarRecorder" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D40000000000000002;
+			productRefGroup = A1B2C3D40000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D40000000000000005 /* GstarRecorder */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D40000000000000008 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D40000000000000006 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D40000000000000011 /* GstarRecorderApp.swift in Sources */,
+				A1B2C3D40000000000000013 /* ContentView.swift in Sources */,
+				A1B2C3D40000000000000015 /* Models.swift in Sources */,
+				A1B2C3D40000000000000017 /* HTTPClient.swift in Sources */,
+				A1B2C3D40000000000000019 /* LivePlatforms.swift in Sources */,
+				A1B2C3D4000000000000001B /* Recorder.swift in Sources */,
+				A1B2C3D4000000000000001D /* StreamDownloader.swift in Sources */,
+				A1B2C3D4000000000000001F /* FLVRemuxer.swift in Sources */,
+				A1B2C3D40000000000000021 /* TSRemuxer.swift in Sources */,
+				A1B2C3D40000000000000023 /* MP4Muxer.swift in Sources */,
+				A1B2C3D40000000000000025 /* FileManager+Ext.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4000000000000000B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B2C3D4000000000000000C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A1B2C3D4000000000000000D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GstarRecorder/GstarRecorder.entitlements;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TEAMID;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GstarRecorder/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstar.recorder.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4000000000000000E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GstarRecorder/GstarRecorder.entitlements;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = TEAMID;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GstarRecorder/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.gstar.recorder.ios;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D40000000000000009 /* Build configuration list for PBXProject "GstarRecorder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4000000000000000B /* Debug */,
+				A1B2C3D4000000000000000C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4000000000000000A /* Build configuration list for PBXNativeTarget "GstarRecorder" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4000000000000000D /* Debug */,
+				A1B2C3D4000000000000000E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D40000000000000001 /* Project object */;
+}

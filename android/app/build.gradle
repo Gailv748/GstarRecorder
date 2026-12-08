@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.gstar.recorder'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.gstar.recorder'
+        minSdk 26
+        targetSdk 35
+        versionCode 7
+        versionName '2.0.0'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // 仅用于在本地把登录链接画成二维码，登录内容不出设备
+    implementation files('libs/zxing-core-3.5.3.jar')
+}

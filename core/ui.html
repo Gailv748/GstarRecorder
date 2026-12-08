@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gstar 录屏 · 多平台直播录制</title>
+<style>
+:root{
+  --blue:#1677FF; --blue2:#36CFC9; --red:#FF5B5B;
+  --text:#1A1A1A; --sub:#86909C; --line:rgba(22,119,255,.14);
+  --glass:rgba(255,255,255,.72); --glass2:rgba(255,255,255,.55);
+  --shadow:0 8px 32px rgba(22,80,180,.10);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100%;background:#F3F7FF;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body{overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-2;background:linear-gradient(160deg,#EAF2FF 0%,#F7FAFF 45%,#E9F6FF 100%)}
+.blob{position:fixed;border-radius:50%;filter:blur(0px);pointer-events:none;z-index:-1;
+  will-change:transform;opacity:.55;mix-blend-mode:multiply}
+.b1{width:62vw;height:62vw;left:-12vw;top:-14vw;background:radial-gradient(circle,rgba(22,119,255,.42),transparent 68%);animation:float1 19s ease-in-out infinite}
+.b2{width:52vw;height:52vw;right:-10vw;top:6vh;background:radial-gradient(circle,rgba(54,207,201,.36),transparent 68%);animation:float2 23s ease-in-out infinite}
+.b3{width:56vw;height:56vw;left:22vw;bottom:-22vw;background:radial-gradient(circle,rgba(142,123,255,.30),transparent 68%);animation:float3 27s ease-in-out infinite}
+.b4{width:40vw;height:40vw;right:8vw;bottom:-12vw;background:radial-gradient(circle,rgba(255,155,203,.26),transparent 68%);animation:float1 31s ease-in-out infinite reverse}
+@keyframes float1{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(6vw,4vh,0)}}
+@keyframes float2{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-5vw,6vh,0)}}
+@keyframes float3{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(4vw,-5vh,0)}}
+.wrap{max-width:1240px;margin:0 auto;padding:26px 20px 44px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#1677FF,#36CFC9);
+  display:grid;place-items:center;color:#fff;font-size:24px;font-weight:800;box-shadow:0 8px 22px rgba(22,119,255,.32)}
+.htitle{font-size:22px;font-weight:800;letter-spacing:.5px;margin:0}
+.hsub{font-size:12px;color:var(--sub);margin-top:3px}
+.badge{margin-left:auto;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:11px;color:var(--sub);box-shadow:var(--shadow)}
+.badge b{color:var(--blue)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media (max-width:980px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--glass);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0 0 14px;font-size:15px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2 .n{font-size:11px;color:var(--sub);font-weight:500;margin-left:auto}
+.tiny{font-size:11px;color:var(--sub);line-height:1.65}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+label.f{display:block;font-size:12px;color:var(--sub);margin:12px 0 6px}
+input[type=text]{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.8);border-radius:12px;
+  padding:11px 13px;font-size:13px;color:var(--text);outline:none;transition:.2s;font-family:inherit}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+input[type=text]:disabled{opacity:.6}
+.btn{border:none;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:transform .12s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(135deg,#1677FF,#3D9BFF);color:#fff;box-shadow:0 6px 16px rgba(22,119,255,.28)}
+.btn-g{background:rgba(22,119,255,.08);color:var(--blue)}
+.btn-n{background:rgba(255,255,255,.85);color:var(--sub);border:1px solid var(--line)}
+.btn-s{padding:7px 12px;font-size:12px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:4px}
+@media (max-width:560px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:11px;padding:9px 4px;
+  text-align:center;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;transition:.2s}
+.tab.on{background:linear-gradient(135deg,#1677FF,#3D9BFF);color:#fff;border-color:transparent;
+  box-shadow:0 5px 14px rgba(22,119,255,.28)}
+.tab small{display:block;font-size:9px;font-weight:500;opacity:.8;margin-top:2px}
+.hintbox{margin-top:10px;background:rgba(22,119,255,.06);border:1px solid var(--line);border-radius:12px;
+  padding:10px 12px;font-size:11.5px;color:#4B5B72;line-height:1.65}
+.roominfo{margin-top:12px;border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.7);
+  border:1px solid var(--line);font-size:12px;line-height:1.8;display:none}
+.roominfo .up{font-size:14px;font-weight:800;color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.stat{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat .k{font-size:10px;color:#B7BEC8}
+.stat .v{font-size:15px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.statusline{margin-top:12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#00B42A;box-shadow:0 0 0 3px rgba(0,180,42,.15)}
+.dot.rec{background:var(--blue);box-shadow:0 0 0 3px rgba(22,119,255,.15);animation:pulse 1.4s infinite}
+.dot.conv{background:#FF7D00;box-shadow:0 0 0 3px rgba(255,125,0,.15)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.recwrap{display:flex;flex-direction:column;align-items:center;padding:8px 0 2px}
+.recbtn{position:relative;width:132px;height:132px;border-radius:50%;border:none;cursor:pointer;
+  background:radial-gradient(circle at 34% 28%,#69B7FF,#1677FF 58%,#0958D9);color:#fff;
+  font-size:14px;font-weight:800;box-shadow:0 12px 30px rgba(22,119,255,.36),inset 0 2px 12px rgba(255,255,255,.45);
+  transition:transform .16s,box-shadow .2s;font-family:inherit}
+.recbtn:before{content:"";position:absolute;inset:-9px;border-radius:50%;
+  background:conic-gradient(from 0deg,#1677FF,#69B7FF,#36CFC9,#B3D8FF,#1677FF);
+  z-index:-1;opacity:.75;animation:spin 5s linear infinite}
+.recbtn.rec{background:radial-gradient(circle at 34% 28%,#FF9A9A,#FF5B5B 58%,#D93636);
+  box-shadow:0 12px 30px rgba(255,91,91,.38),inset 0 2px 12px rgba(255,255,255,.4)}
+.recbtn.rec:before{background:conic-gradient(from 0deg,#FF6B6B,#FFB3B3,#36CFC9,#FF8A8A,#FF6B6B);animation-duration:2.6s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.recbtn:disabled{opacity:.6;cursor:wait}
+.recbtn:active{transform:scale(.95)}
+.rechint{font-size:11px;color:var(--sub);margin-top:14px;text-align:center}
+.toggles{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.tg{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.65);
+  border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-size:12px;cursor:pointer}
+.tg b{font-weight:600}
+.tg .sw{width:36px;height:20px;border-radius:999px;background:#D8DEE8;position:relative;transition:.2s;flex:none}
+.tg .sw:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tg.on .sw{background:var(--blue)}
+.tg.on .sw:after{left:18px}
+.list{margin-top:10px;max-height:270px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.list::-webkit-scrollbar{width:6px}.list::-webkit-scrollbar-thumb{background:rgba(22,119,255,.2);border-radius:9px}
+.item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.7);border:1px solid var(--line);
+  border-radius:12px;padding:10px 12px;cursor:pointer;transition:.15s}
+.item:hover{background:#fff;transform:translateX(2px)}
+.av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#1677FF,#36CFC9);
+  color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.itxt{min-width:0;flex:1}
+.itxt .n{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.itxt .m{font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;color:#B7BEC8;font-size:11.5px;padding:20px 0}
+.footer{text-align:center;font-size:11px;color:#A6B0BE;margin-top:22px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:rgba(26,36,56,.92);
+  color:#fff;padding:11px 20px;border-radius:12px;font-size:12.5px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:99;max-width:82vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.adv{margin-top:12px}.adv summary{font-size:12px;color:var(--blue);cursor:pointer;font-weight:600}
+.pathrow{display:flex;gap:8px;margin-top:8px}.pathrow input{flex:1}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+
+<div class="wrap">
+  <header>
+    <div class="logo">G</div>
+    <div><h1 class="htitle">Gstar 录屏</h1><div class="hsub">五平台直播原画质录制 · 自动转 MP4 · 无损不重编码</div></div>
+    <div class="badge">v<span id="ver">2.0.0</span> · <b id="osinfo">桌面版</b></div>
+  </header>
+
+  <div class="grid">
+    <!-- 左栏 -->
+    <div class="col">
+      <div class="card">
+        <h2>① 选择平台 <span class="n">B站 / 抖音 / 快手 / 斗鱼 / 虎牙</span></h2>
+        <div class="tabs" id="tabs"></div>
+        <div class="hintbox" id="hint">正在加载…</div>
+
+        <label class="f">直播间房间号 / 链接</label>
+        <input type="text" id="input" placeholder="房间号或 live.bilibili.com 链接" autocomplete="off">
+        <label class="f">流地址直录 <span class="tiny">（抖音 / 斗鱼必填，其他平台可选；粘贴 F12 复制的 .flv / .m3u8）</span></label>
+        <input type="text" id="direct" placeholder="https://…/xxx.flv 或 https://…/xxx.m3u8" autocomplete="off">
+        <div class="row" style="margin-top:12px">
+          <button class="btn btn-p" id="btnResolve">解析房间</button>
+          <button class="btn btn-n" id="btnFill">清空输入</button>
+        </div>
+        <div class="roominfo" id="roominfo"></div>
+
+        <details class="adv"><summary>高级设置 · Cookie / 画质（B站 原画需要登录态）</summary>
+          <label class="f">B站 Cookie（扫码登录或浏览器复制，至少含 SESSDATA）</label>
+          <input type="text" id="cookie" placeholder="可留空；原画建议填 SESSDATA=…">
+          <label class="f">画质档位</label>
+          <div class="row" id="qns"></div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h2>② 录制控制 <span class="n" id="platTag">B站</span></h2>
+        <div class="recwrap">
+          <button class="recbtn" id="btnRec">开始录制</button>
+          <div class="rechint" id="rechint">点击开始录制 · 可最小化到后台</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>③ 输出设置 <span class="n">自动无损转封装 MP4</span></h2>
+        <label class="f">保存位置（自定义文件夹路径）</label>
+        <div class="pathrow">
+          <input type="text" id="saveDir" placeholder="例如 D:\录屏 或 ~/Videos/Gstar录屏">
+          <button class="btn btn-g" id="btnDir">应用</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn btn-n btn-s" id="btnReveal">打开输出文件夹</button>
+          <span class="tiny" id="dirState"></span>
+        </div>
+        <div class="toggles">
+          <div class="tg on" id="tgMp4"><b>录制完成自动生成 MP4</b><span class="sw"></span></div>
+          <div class="tg" id="tgKeep"><b>生成 MP4 后保留原始 FLV / TS</b><span class="sw"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏 -->
+    <div class="col">
+      <div class="card">
+        <h2>实时状态 <span class="n" id="roomTag">—</span></h2>
+        <div class="stats">
+          <div class="stat"><div class="k">录制时长</div><div class="v" id="sTime">00:00:00</div></div>
+          <div class="stat"><div class="k">已录体积</div><div class="v" id="sSize">0 B</div></div>
+          <div class="stat"><div class="k">码率 kbps</div><div class="v" id="sRate">—</div></div>
+          <div class="stat"><div class="k">画质</div><div class="v" id="sQuality">—</div></div>
+        </div>
+        <div class="statusline"><span class="dot" id="dot"></span><span id="sStatus">准备就绪</span></div>
+        <div class="tiny" id="sErr" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h2>录制过的主播 <span class="n" id="anchorCount">0 位</span></h2>
+        <div class="tiny">点「再录」按上次配置直接开始 · 点条目回填输入</div>
+        <div class="list" id="anchors"><div class="empty">还没有录制记录</div></div>
+      </div>
+
+      <div class="card">
+        <h2>录制文件 <span class="n" id="fileCount">0 个</span></h2>
+        <div class="tiny">保存在所选文件夹 · 点击条目复制完整路径</div>
+        <div class="list" id="files"><div class="empty">还没有录制文件</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Gstar 录屏 · 纯标准库实现，无 FFmpeg / 无外部依赖 · 原始码流直存 + 无损重封装<br>
+    抖音 / 斗鱼因平台签名校验需粘贴流地址；其余平台自动取最高画质线路 · 转换仅支持 H.264 + AAC
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+let S = {platform:'bili', qn:10000, cfg:{}, meta:{}, status:{}, lastRunning:false};
+const QNS = [[10000,'原画'],[400,'蓝光'],[250,'超清'],[150,'高清'],[80,'流畅']];
+
+async function api(path, body){
+  const opt = body===undefined ? {} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  return await r.json();
+}
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(window.__tt); window.__tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+function fmtSize(b){
+  if(b<1024) return b+' B';
+  if(b<1048576) return (b/1024).toFixed(1)+' KB';
+  if(b<1073741824) return (b/1048576).toFixed(1)+' MB';
+  return (b/1073741824).toFixed(2)+' GB';
+}
+function fmtDur(ms){
+  if(!ms||ms<0) ms=0; const s=Math.floor(ms/1000);
+  return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function ago(t){
+  const d=Date.now()-t;
+  if(d<60000) return '刚刚';
+  if(d<3600000) return Math.floor(d/60000)+' 分钟前';
+  if(d<86400000) return Math.floor(d/3600000)+' 小时前';
+  return Math.floor(d/86400000)+' 天前';
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function shortRoom(r){
+  if(!r) return '';
+  if(r.startsWith('http')){const q=r.indexOf('?');const s=q>0?r.slice(0,q):r;const i=s.lastIndexOf('/');return i>=0?s.slice(i+1):s}
+  return r.length>18?r.slice(0,18)+'…':r;
+}
+
+function renderTabs(){
+  const ps=S.meta.platforms||[];
+  $('tabs').innerHTML = ps.map(p=>
+    `<div class="tab ${p.id===S.platform?'on':''}" data-id="${p.id}">${esc(p.name)}<small>${p.auto?'自动取流':'流地址直录'}</small></div>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(el=>el.onclick=()=>switchPlatform(el.dataset.id));
+  const cur=ps.find(p=>p.id===S.platform);
+  $('hint').textContent = cur?cur.hint:'';
+  $('platTag').textContent = cur?cur.name:S.platform;
+  $('input').placeholder = S.platform==='bili'?'房间号或 live.bilibili.com 链接':
+    (S.platform==='kuaishou'?'live.kuaishou.com/u/主播ID 或主播ID':
+     S.platform==='huya'?'虎牙房间号或 huya.com 链接':
+     S.platform==='douyu'?'斗鱼房间号或 douyu.com 链接':'抖音房间号（可选）');
+}
+async function switchPlatform(id){
+  if(id===S.platform) return;
+  if(S.status.running){toast('录制中，请先停止再切换平台');return}
+  S.platform=id; renderTabs();
+  await api('/api/config',{platform:id});
+}
+function renderQns(){
+  $('qns').innerHTML=QNS.map(([v,n])=>`<button class="btn ${v===S.qn?'btn-p':'btn-g'} btn-s" data-v="${v}">${n}</button>`).join('');
+  $('qns').querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+    S.qn=+b.dataset.v; renderQns(); await api('/api/config',{qn:S.qn});
+  });
+}
+function showRoom(room,err){
+  const box=$('roominfo');
+  if(!room && err){box.style.display='block';box.innerHTML=`<span style="color:#FF7D00">${esc(err)}</span>`;return}
+  if(!room){box.style.display='none';return}
+  box.style.display='block';
+  const up=room.uname||room.room||'直播间';
+  box.innerHTML=`<div class="up">UP 主 · ${esc(up)}</div>`+
+    `<div>房间 ${esc(room.room||'—')}　${room.live?'● 直播中':'○ 未开播'}</div>`+
+    (room.title?`<div>${esc(room.title)}</div>`:'')+
+    (room.quality?`<div>画质：${esc(room.quality)}</div>`:'')+
+    (room.note?`<div style="color:#FF7D00">${esc(room.note)}</div>`:'');
+  $('roomTag').textContent=room.uname||room.room||'—';
+}
+function renderConfig(){
+  const c=S.cfg;
+  $('saveDir').value=c.saveDir||'';
+  $('cookie').value=c.cookie||'';
+  S.qn=c.qn||10000; renderQns();
+  $('tgMp4').classList.toggle('on',c.mp4!==false);
+  $('tgKeep').classList.toggle('on',!!c.keepSource);
+  $('dirState').textContent='当前：'+(c.saveDir||'默认');
+}
+function renderLists(files,anchors){
+  $('anchorCount').textContent=anchors.length+' 位';
+  $('anchors').innerHTML = anchors.length? anchors.map((a,i)=>
+    `<div class="item" data-i="${i}"><div class="av">${esc((a.uname||'直')[0])}</div>
+      <div class="itxt"><div class="n">${esc(a.uname||'主播')} · ${esc(a.platform==='bili'?'B站':a.platform==='douyin'?'抖音':a.platform==='kuaishou'?'快手':a.platform==='douyu'?'斗鱼':'虎牙')}</div>
+      <div class="m">${esc(shortRoom(a.room))} · 录过 ${a.count} 次 · ${ago(a.time)} · ${esc(a.quality||'原画')}</div></div>
+      <button class="btn btn-p btn-s" data-act="rec" data-i="${i}">再录</button>
+      <button class="btn btn-n btn-s" data-act="del" data-i="${i}">移除</button></div>`).join('') : '<div class="empty">还没有录制记录</div>';
+  $('anchors').querySelectorAll('[data-act]').forEach(b=>b.onclick=async e=>{
+    e.stopPropagation(); const a=anchors[+b.dataset.i];
+    if(b.dataset.act==='del'){await api('/api/anchor/remove',{platform:a.platform,room:a.room});await loadConfig();return}
+    if(S.status.running){toast('正在录制中，请先停止');return}
+    $('input').value=a.room.startsWith('http')?'':a.room;
+    $('direct').value=a.room.startsWith('http')?a.room:'';
+    S.platform=a.platform; renderTabs(); await api('/api/config',{platform:a.platform,qn:a.qn});
+    setTimeout(()=>startRec(),120);
+  });
+  $('anchors').querySelectorAll('.item').forEach(el=>el.onclick=()=>{
+    const a=anchors[+el.dataset.i];
+    $('input').value=a.room.startsWith('http')?'':a.room;
+    $('direct').value=a.room.startsWith('http')?a.room:'';
+    S.platform=a.platform; renderTabs(); api('/api/config',{platform:a.platform,qn:a.qn});
+    toast('已回填 '+(a.uname||'主播'));
+  });
+
+  $('fileCount').textContent=files.length+' 个';
+  $('files').innerHTML = files.length? files.map(f=>
+    `<div class="item" data-p="${esc(f.path)}"><div class="av" style="background:linear-gradient(135deg,#36CFC9,#1677FF)">▶</div>
+      <div class="itxt"><div class="n">${esc(f.name)}</div>
+      <div class="m">${fmtSize(f.size)} · ${fmtDur(f.duration)} · ${esc(f.quality||'原画')}</div></div></div>`).join('') : '<div class="empty">还没有录制文件</div>';
+  $('files').querySelectorAll('.item').forEach(el=>el.onclick=()=>{
+    navigator.clipboard&&navigator.clipboard.writeText(el.dataset.p).then(()=>toast('已复制文件路径'),()=>toast(el.dataset.p));
+  });
+}
+function renderStatus(st){
+  S.status=st;
+  const running=!!st.running, conv=!!st.converting;
+  $('sTime').textContent=running?fmtDur(Date.now()-st.startAt):'00:00:00';
+  $('sSize').textContent=fmtSize(st.bytes||0);
+  $('sRate').textContent=running?String(Math.round(st.kbps||0)):'—';
+  $('sQuality').textContent=st.quality||'—';
+  $('sStatus').textContent=(running?'● ':'○ ')+(st.status||'准备就绪')+(running&&st.reconnects?' · 续流 '+st.reconnects+' 次':'');
+  $('dot').className='dot'+(running?' rec':'')+(conv?' conv':'');
+  $('sErr').textContent=st.lastError||'';
+  $('rechint').textContent=conv?'正在转封装 MP4，请稍候…':(running?'点击停止并保存 · 后台录制中':'点击开始录制 · 可最小化到后台');
+  const b=$('btnRec');
+  b.textContent=conv?'生成 MP4…':(running?'停止录制':'开始录制');
+  b.classList.toggle('rec',running);
+  b.disabled=conv;
+  $('input').disabled=running; $('direct').disabled=running; $('btnResolve').disabled=running;
+  if(S.lastRunning&&!running) loadConfig();
+  S.lastRunning=running;
+}
+function payload(){
+  return {platform:S.platform,input:$('input').value.trim(),direct:$('direct').value.trim(),
+    cookie:$('cookie').value.trim(),qn:S.qn};
+}
+async function resolve(){
+  $('btnResolve').disabled=true; $('btnResolve').textContent='解析中…';
+  try{
+    const r=await api('/api/resolve',payload());
+    showRoom(r.room,r.error);
+    if(r.ok) toast('解析成功 · '+(r.room.uname||r.room.room||'直播间'));
+  }catch(e){toast('解析失败：'+e.message)}
+  $('btnResolve').disabled=false; $('btnResolve').textContent='解析房间';
+}
+async function startRec(){
+  const p=payload();
+  if(!p.input&&!p.direct){toast('请输入房间号 / 链接或粘贴流地址');return}
+  const r=await api('/api/start',p);
+  if(!r.ok){toast(r.error||'无法开始录制');return}
+  await api('/api/config',{cookie:p.cookie,qn:p.qn,platform:p.platform});
+  toast('已开始录制 · 可切到后台');
+  renderStatus(r.status||S.status);
+}
+async function stopRec(){ await api('/api/stop'); toast('正在保存并生成 MP4…'); }
+async function loadConfig(){
+  const d=await api('/api/config');
+  S.cfg=d.config||{}; renderConfig(); renderLists(d.files||[],d.anchors||[]);
+}
+
+$('btnRec').onclick=()=> S.status.running?stopRec():startRec();
+$('btnResolve').onclick=resolve;
+$('btnFill').onclick=()=>{$('input').value='';$('direct').value='';$('roominfo').style.display='none'};
+$('btnDir').onclick=async()=>{
+  const v=$('saveDir').value.trim(); if(!v){toast('请填写保存路径');return}
+  const r=await api('/api/config',{saveDir:v});
+  if(r.ok){S.cfg=r.config;renderConfig();toast('已设置存放位置')}
+};
+$('btnReveal').onclick=()=>api('/api/reveal').then(r=>toast('已打开：'+(r.path||'')));
+$('tgMp4').onclick=async()=>{const v=!($('tgMp4').classList.contains('on'));$('tgMp4').classList.toggle('on',v);await api('/api/config',{mp4:v})};
+$('tgKeep').onclick=async()=>{const v=!($('tgKeep').classList.contains('on'));$('tgKeep').classList.toggle('on',v);await api('/api/config',{keepSource:v})};
+
+(async function init(){
+  try{
+    S.meta=await api('/api/meta');
+    $('ver').textContent=S.meta.version||'2.0.0';
+    $('osinfo').textContent=(S.meta.os||'')+'/'+(S.meta.arch||'');
+    const d=await api('/api/config');
+    S.cfg=d.config||{}; S.platform=S.cfg.platform||'bili';
+    renderTabs(); renderConfig(); renderLists(d.files||[],d.anchors||[]);
+    renderStatus(await api('/api/status'));
+    setInterval(async()=>{try{renderStatus(await api('/api/status'))}catch(e){}},900);
+  }catch(e){toast('初始化失败：'+e.message)}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/tvNotice" android:layout_width="match_parent"
+    android:layout_height="wrap_content" android:gravity="center" android:lineSpacingExtra="3dp"
+    android:text="使用须知 · 请仅录制已获授权的内容，遵守平台协议与著作权法"
+    android:textColor="#FF86909C" android:textSize="11sp" />

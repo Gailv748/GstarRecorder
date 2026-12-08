@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ali_blue">#FF1677FF</color>
+    <color name="ali_blue_dark">#FF0958D9</color>
+    <color name="ali_blue_light">#FFE8F2FF</color>
+    <color name="text_main">#FF1A1A1A</color>
+    <color name="text_sub">#FF86909C</color>
+    <color name="text_weak">#FFB7BEC8</color>
+    <color name="line">#FFE5EAF2</color>
+</resources>

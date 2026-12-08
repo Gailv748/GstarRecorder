@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:gravity="center_horizontal" android:orientation="vertical">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
+        <com.gstar.recorder.RecordButtonView android:id="@+id/btnRecord" android:layout_width="168dp" android:layout_height="168dp"
+            android:contentDescription="@string/record" />
+    </FrameLayout>
+    <TextView android:id="@+id/tvBtnHint" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:gravity="center" android:text="点击开始录制"
+        android:textColor="#FF1A1A1A" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp"
+        android:gravity="center" android:text="可切到后台或熄屏，通知栏随时停止"
+        android:textColor="#FF86909C" android:textSize="11sp" />
+</LinearLayout>
